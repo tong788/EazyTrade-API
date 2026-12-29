@@ -107,7 +107,7 @@ builder.Services.AddScoped<IRoleService, RoleService>();
 builder.Services.AddScoped<IStorageService, StorageService>();
 
 // map setting from appsettings.json to Configuration model
-builder.Services.Configure<AwsS3Configuration>(builder.Configuration.GetSection(AwsS3Configuration.Section));
+builder.Services.Configure<SupabaseS3Configuration>(builder.Configuration.GetSection(SupabaseS3Configuration.Section));
 #endregion
 
 var app = builder.Build();
