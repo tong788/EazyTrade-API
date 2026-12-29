@@ -3,6 +3,7 @@ using EazyTrade.Interface.Repository;
 using EazyTrade.Interface.Service;
 using EazyTrade.Models;
 using Mapster;
+using Microsoft.VisualBasic;
 
 namespace EazyTrade.Service
 {
@@ -11,6 +12,7 @@ namespace EazyTrade.Service
         private readonly IAccountRepository _repository;
         private readonly IStorageService _storageService;
         private readonly IImageFileRepository _imageFileRepository;
+        private readonly string imageReferenceType = "Account";
 
         public AccountService(
             IAccountRepository repository,
@@ -64,7 +66,7 @@ namespace EazyTrade.Service
 
             if (payload.Image != null && payload.Image.Length > 0)
             {
-                await _storageService.UploadAndSaveImageAsync(payload.Image, id, "Account", id);
+                await _storageService.UploadAndSaveImageAsync(payload.Image, id, imageReferenceType, id);
             }
 
             await _repository.UpdateAsync(id, entity);
