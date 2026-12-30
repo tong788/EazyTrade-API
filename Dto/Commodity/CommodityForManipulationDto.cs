@@ -7,6 +7,8 @@ namespace EazyTrade.Dto
         public DateTime? PublishDate { get; set; }
         public DateTime? CancelDate { get; set; }
         public int? Price { get; set; }
+        public string Code { get; set; } = null!;
+        public int StoreId { get; set; }
 
     }
 }

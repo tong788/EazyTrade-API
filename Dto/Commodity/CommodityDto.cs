@@ -9,6 +9,8 @@ namespace EazyTrade.Dto
         public string PublishDate { get; set; } = null!;
         public int? Price { get; set; }
         public string Code { get; set; } = null!;
+        public int StoreId { get; set; }
         public ICollection<CommentDto> comments { get; set; } = new List<CommentDto>();
+        public virtual StoreDto Store { get; set; } = null!;
     }
 }
